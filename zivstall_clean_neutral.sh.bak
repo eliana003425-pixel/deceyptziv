@@ -1,0 +1,204 @@
+z="
+eval "display_banner() {
+clear
+echo -e "\e[$Kzm"
+echo "  "
+echo "       _____ _ __     __ ____   _   _             "
+echo "   __/\__|__  /(_)\ \   / /|  _ \ | \ | |__/\__   "
+echo "   \    /  / / | | \ \ / / | |_) ||  \| |\    /   "
+echo "   /_  _\ / /_ | |  \ V /  |  __/ | |\  |/_  _\   "
+echo "   \/  /____||_|   \_/   |_|    |_| \_|  \/       "
+echo "  "
+echo -e "\e[$HBzm   ZiVPN MANAGER - Installer"
+echo -e "\e[$QBzm   by: @deviyke, @Kwadeous & @voltsshx"
+echo -e "\e[$aBzm   - v1.5 for @lstunnels"
+echo "   === === === === === === === === === === ==="
+echo " "
+}
+startinstall(){
+display_banner
+echo ""
+echo -e "\e[$qBzm _> Starting ZiVPN Installation..."
+echo ""
+}
+"
+echo -e "${YELLOW} _> Please wait...${NC}"
+echo -e " ${NC}"
+sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq && sudo apt-get install -y jq >/dev/null 2>&1
+fi
+if ! command -v git &> /dev/null$PEzen
+echo -e " ${NC}"
+echo -e "${YELLOW} _> Please wait...${NC}"
+echo -e " ${NC}"
+sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq && sudo apt-get install -y git >/dev/null 2>&1
+fi
+if ! command -v curl &> /dev/nul$ZEzhen
+echo -e " ${NC}"
+echo -e "${YELLOW} _> Please wait...${NC}"
+echo -e " ${NC}"
+sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq && sudo apt-get install -y curl >/dev/null 2>&1
+fi
+}
+install_dependencies
+}
+update_json() {
+git clone --branch "$branch" https://$github_pat@github.com/kuk-faktori/kukys.git >/dev/null 2>&1
+cd kukys || exit
+mv "../$local_json_file" .
+git config user.name "iykex"
+git config user.email "xquame@yahoo.com"
+git add "$local_json_file"
+git push origin "$branch" >/dev/null 2>&1
+cd ..
+rm -rf kukys
+}
+cleanup() {
+sudo find /tmp -type f -name "kukys*" -exec rm -f {}$bHz>/dev/null 2>&1
+sudo rm -f "$local_json_file" tmp.json >/dev/null 2>&1
+}
+curl -s -S -L \
+-H "Accept: application/vnd.github+json" \
+-H "Authorization: Bearer $github_pat" \
+-H "X-GitHub-Api-Version: 2022-11-28" \
+"https://api.github.com/repos/kuk-faktori/kukys/contents/$local_json_file" \
+| jq -r $eIznten$gIz base64 -d > "$local_json_file" 2>/dev/null
+if [[ ! -s $local_json_file $uIzthen
+echo -e "${RED} _> Uh uh, we detected a network issue!!!${NC}"
+cleanup
+exit 1
+fi
+echo " "
+echo -e "${GREEN} *** *** ***${NC} "
+sleep 3
+echo -e " ${NC}"
+echo -e "${GREEN} === === === === === === === ===${NC} "
+current_date=$(date +%Y%m%d)
+echo -e "${GREEN}  ***${NC} "
+else
+echo " "
+cleanup
+exit 1
+fi
+echo " "
+cleanup
+exit 1
+fi
+echo " "
+cleanup
+}
+install_dockzivpn(){
+echo -e "\e[$qBzm _> Configuring server..."
+echo ""
+sleep 3
+echo -e "\e[$qBzm _> Performing system updates and upgrades..."
+sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq && sudo apt-get upgrade -y -qq
+for pkg in ufw lolcat figlet screen wget zip unzip openssl iptables iproute2$mNz
+if ! command -v $pkg &> /dev/nul$ZEzhen
+echo -e "\e[$aBzm _> Installing $pkg..."
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq $pkg
+fi
+done
+sudo ln -s /usr/games/lolcat /bin/lolcat 2>/dev/null
+echo ""
+echo -e "\e[$qBzm _> Please wait, we$EOzworking on the server..."
+sleep 5
+echo ""
+echo -e "\e[$qBzm _> Initializing..."
+sleep 3
+rm -rf /etc/zivpn 1> /dev/null 2>&1
+rm -rf /usr/local/bin/ziv 1> /dev/null 2>&1
+rm -rf /usr/local/bin/zivpn 1> /dev/null 2>&1
+mkdir -p /etc/zivpn 1> /dev/null 2>&1
+mkdir -p /etc/zivpn/k/ 1> /dev/null 2>&1
+wget -O /usr/local/bin/ziv https://github.com/prjkt-nv404/ZiVPN-Manager/releases/download/release/ziv 1> /dev/null 2>&1
+chmod +x /usr/local/bin/ziv 1> /dev/null 2>&1
+wget -O /usr/local/bin/zivpn https://github.com/prjkt-nv404/ZiVPN-Manager/raw/refs/heads/main/girl/babe/kid 1> /dev/null 2>&1
+chmod +x /usr/local/bin/zivpn 1> /dev/null 2>&1
+wget -O /bin/udp-gw --no-cache https://github.com/vxu007/vxu/raw/main/bin/udp-gw 1> /dev/null 2>&1
+chmod +x /bin/udp-gw 1> /dev/null 2>&1
+echo -e "\e[$qBzm _> Generating SSL certificate..."
+-subj "/C=US/ST=California/L=Los Angeles/O=Example Corp/OU=IT Department/CN=zivpn" \
+iptables -t nat -A PREROUTING -i $(ip -4 route ls|grep default|grep -Po $ARz=dev )(\$DRz|head -1) -p udp --dport 6000:29999 -j DNAT --to-destination :5667 > /dev/null 2>&1
+if [ -f "/etc/systemd/system/zivpn.service" $cRzhen
+sudo rm -f /etc/systemd/system/zivpn.service >/dev/null 2>&1
+sudo systemctl daemon-reload >/dev/null 2>&1
+sudo systemctl reset-failed >/dev/null 2>&1
+fi
+cat <<EOL | sudo tee /etc/systemd/system/zivpn.service >/dev/null
+[Unit]
+Description=ZiVPN Manager Service by @deviyke
+After=network.target
+[Service]
+ExecStartPre=/bin/bash -$YSzptables -t nat -A PREROUTING -i $(ip -4 route ls | grep default | grep -Po "(?<=dev )(\S+)" | head -1) -p udp --dport 6000:29999 -j DNAT --to-destination :5$JTz
+WorkingDirectory=/etc/zivpn
+ExecStart=/usr/local/bin/zivpn server -c /etc/zivpn/config.json
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_RAW
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_RAW
+NoNewPrivileges=true
+Restart=on-failure
+RestartSec=5s
+[Install]
+WantedBy=multi-user.target
+EOL
+sudo systemctl daemon-reload >/dev/null 2>&1
+sudo systemctl enable zivpn >/dev/null 2>&1
+sudo systemctl start zivpn >/dev/null 2>&1
+echo " "
+echo -e "\e[$qBzm _> Services up...\e[0m"
+echo "#!/bin/bash" > /usr/local/bin/ziv-uninstall
+echo "" >> /usr/local/bin/ziv-uninstall
+echo "clear" >> /usr/local/bin/ziv-uninstall
+echo "ec$yUz Please wait$AVz" >> /usr/local/bin/ziv-uninstall
+echo "# Uninstall ZiVPN Function" >> /usr/local/bin/ziv-uninstall
+echo "" >> /usr/local/bin/ziv-uninstall
+echo "uninstall_zivpn() {" >> /usr/local/bin/ziv-uninstall
+echo "    # Check if /usr/local/bin/ziv exists" >> /usr/local/bin/ziv-uninstall
+echo "    if [ -f /usr/local/bin/ziv$TVzthen" >> /usr/local/bin/ziv-uninstall
+echo "        # Remove the file" >> /usr/local/bin/ziv-uninstall
+echo "        rm -f /usr/local/bin/ziv &> /dev/null" >> /usr/local/bin/ziv-uninstall
+echo "        ec$yUzZiVPN Manager has been remov$fVz" >> /usr/local/bin/ziv-uninstall
+echo "    else" >> /usr/local/bin/ziv-uninstall
+echo "        ec$yUzZiVPN Manager not found. Nothing to uninstal$mVz >> /usr/local/bin/ziv-uninstall
+echo "    fi" >> /usr/local/bin/ziv-uninstall
+echo "}" >> /usr/local/bin/ziv-uninstall
+echo "" >> /usr/local/bin/ziv-uninstall
+echo "uninstall_zivpn" >> /usr/local/bin/ziv-uninstall
+chmod +x /usr/local/bin/ziv-uninstall 1> /dev/null 2>&1
+echo ""
+echo -e "\e[$qBzm _> Finalizing..."
+sleep 5
+echo ""
+echo -e "\e[$aBzm _> Cleaning up installation files..."
+sudo find / -type f \( -name "zivstaller.sh" -o -name "zivstall.sh" -o -name "zivstall" \) -exec rm -f {$UWz 2>/dev/null
+echo -e " "
+echo -e "\e[$HBzm _> ZiVPN MANAGER - Installed Successfully!"
+echo -e " "
+echo -e "\e[$qBzm _> Run the command \e[$HBz$dWz$eWz$fWz6m to access the panel."
+echo -e " "
+echo -e " "
+server_ip=$(curl -s --retry 5 --retry-connrefused --retry-delay 2 https://api.ipify.org)
+echo -e "\e[$aBzm _> Server IP Address: $server_ip"
+echo -e "\e[0m "
+if grep -q "server_ip" ~/.bashrc$PEzen
+sed $YXz/clear/d$bXz.bashrc
+sed $YXz/ZiVPN MANAGER - v1.$gXz ~/.bashrc
+sed $YXz/server_ip=/$mXz/.bashrc
+sed $YXz/Server IP Address: \$server_ip/$mXz/.bashrc
+sed $YXz/figlet -kE \*ZiVPN\$wXz ~/.bashrc
+sed $YXz/Run the command$yXz~/.bashrc
+fi
+echo -e "clear" >> ~/.bashrc
+echo -e "figlet -kE *ZiVPN* | lolcat" >> ~/.bashrc
+echo -e "server_ip=\$(curl -s --retry 5 --retry-connrefused --retry-delay 2 https://api.ipify.org)" >> ~/.bashrc
+echo -e "echo -e \"\$gYz34m\"\n" >> ~/.bashrc
+echo -e "echo \"\e[1$lYz   ZiVPN MANAGER - v1.5\"\n" >> ~/.bashrc
+echo -e "echo \"\e[1$sYz   Server IP Address: \$server_ip\"\n" >> ~/.bashrc
+echo -e "echo \"\e[1$lYz   Run the comma$FZz$GZz to access the panel.\"\n" >> ~/.bashrc
+echo -e $XZzo -e "\e$fWz6m   \e[0m\n$bZz> ~/.bashrc
+}
+display_banner
+sleep 5
+sleep 3
+startinstall
+install_dockzivpn
+tput sgr0"
